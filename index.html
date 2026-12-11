@@ -1,25 +1,436 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Yazen Amer | Software Engineer</title>
-<meta name="description" content="Yazen Amer, Cornell Computer Science student. Building AI-powered student tools at Kerra and recruiting discovery with RecruitDrop.">
-<script>
-try { document.documentElement.dataset.theme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch { document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
-</script>
-<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="diagram.css"><link rel="stylesheet" href="theme.css">
-</head>
-<body>
-<header class="nav"><nav aria-label="Main navigation"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#about">About</a><a href="mailto:yazeedamer5@gmail.com">Contact</a></nav><button class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode"><span class="moon" aria-hidden="true">☾</span><span class="sun" aria-hidden="true">☀</span></button></header>
-<main>
-<section class="hero"><div class="eyebrow">CORNELL UNIVERSITY / COMPUTER SCIENCE</div><h1>Yazen Amer<span>.</span></h1><p class="intro">I build software that makes<br class="desktop"> useful things easier.</p><div class="hero-bottom"><p>From AI-powered student tools to recruiting discovery.<br>Currently engineering at <a href="https://kerra.app" target="_blank" rel="noopener">Kerra</a> and building <a href="#recruitdrop">RecruitDrop</a>.</p><div class="links"><a href="#work" class="primary">Explore my work</a><a href="resume.pdf" target="_blank">Resume</a></div></div></section>
-<section id="work" class="section"><div class="section-head"><h2>Selected work</h2><span class="mono">01 / PROJECTS</span></div>
-<article id="recruitdrop" class="project featured"><div class="project-copy"><span class="eyebrow">CURRENTLY BUILDING</span><h3>RecruitDrop</h3><p class="lead">A clearer view of what's next.</p><p>A Cornell-focused feed that brings recruiting events, info sessions, tech talks, and application deadlines into one place.</p><p>Built an ingestion pipeline that fetches public sources, extracts structured event data, validates it, and merges duplicates. Includes personalized filters, saved events, calendar subscriptions, and opt-in weekly alerts.</p><ul class="tags"><li>Next.js</li><li>TypeScript</li><li>PostgreSQL</li><li>Prisma</li><li>Gemini</li></ul><div class="project-links"><a href="https://github.com/yazen-amer/RecruitDrop" target="_blank" rel="noopener">View source</a></div></div><div class="project-visual"><div class="pipeline"><span class="eyebrow">RECRUITDROP / UNDER THE HOOD</span><h4>From scattered sources<br>to one useful feed.</h4><ol><li><b>01</b><span>Discover public events</span></li><li><b>02</b><span>Extract & validate</span></li><li><b>03</b><span>Normalize & deduplicate</span></li><li><b>04</b><span>Deliver to your feed & calendar</span></li></ol><a href="https://recruit-drop.vercel.app" target="_blank" rel="noopener">Open RecruitDrop</a></div></div></article>
-<div class="project-grid"><article class="project small"><div class="project-number">02</div><h3>GymRAG</h3><p>Research-backed answers, with the sources to match. A retrieval pipeline that turns research PDFs into grounded responses.</p><div class="metric"><strong>88% → 96%</strong><span>Hit@5 after retrieval reranking</span></div><ul class="tags"><li>Python</li><li>FastAPI</li><li>ChromaDB</li><li>Cohere</li></ul><div class="project-links"><a href="https://gym-rag.vercel.app/" target="_blank" rel="noopener">Live project</a><a href="https://github.com/yazen-amer/Gym-Rag" target="_blank" rel="noopener">GitHub</a></div></article><article class="project small"><div class="project-number">03</div><h3>Cornell Marketplace</h3><p>A full-stack campus marketplace with seller-owned listings, secure authentication, search, and image uploads.</p><div class="metric"><strong>8.3ms → 1.3ms</strong><span>Search query time with PostgreSQL indexing</span></div><ul class="tags"><li>Java</li><li>Spring Boot</li><li>React</li><li>AWS S3</li></ul><div class="project-links"><a href="https://cornell-marketplace-six.vercel.app/" target="_blank" rel="noopener">Live project</a><a href="https://github.com/yazen-amer/cornell-marketplace" target="_blank" rel="noopener">GitHub</a></div></article></div>
-<article class="processor"><div class="project-number">04</div><div><h3>TinyRV1 RISC-V Processor</h3><p>A single-cycle processor in Verilog, verified with assembly programs and automated trace-based testbenches. Supports arithmetic, memory, and control flow, including ADD, MUL, LW, SW, JAL, and BNE.</p></div><ul class="tags"><li>Verilog</li><li>RISC-V</li><li>CPU Architecture</li></ul></article></section>
-<section id="experience" class="section"><div class="section-head"><h2>Building in the real world</h2><span class="mono">02 / EXPERIENCE</span></div><div class="experience"><div><h3><a href="https://kerra.app" target="_blank" rel="noopener">Kerra</a></h3><span class="role">Software Engineering Intern</span><p class="date">September 2026 – Present · Remote</p></div><div><p class="lead">AI tools built around a student's actual coursework.</p><p>Developing student productivity features across a full-stack application, connecting conversational AI with backend services and calendar workflows.</p><p>Built and tested calendar mutation infrastructure with Node.js and PostgreSQL: authorization, transactional updates, recurring-event handling, and regression and integration tests.</p><ul class="tags"><li>Node.js</li><li>PostgreSQL</li><li>Conversational AI</li><li>Integration Testing</li></ul></div></div></section>
-<section id="about" class="section about"><div><span class="eyebrow">03 / ABOUT</span><h2>Curious about the whole stack.</h2><p>I'm a Computer Science student at Cornell University, graduating in May 2028. I enjoy working across the layers of a system, from processor datapaths to backend services and interfaces people use every day.</p><p>My coursework spans data structures, AI reasoning, computer systems, digital logic, probability, and statistics.</p><a class="text-link" href="resume.pdf" target="_blank">Read my resume</a></div><div class="skills"><div><h4>Languages</h4><p>Java · Python · C/C++ · SQL<br>TypeScript · JavaScript · Assembly · Verilog</p></div><div><h4>Frameworks</h4><p>Spring Boot · React · Node.js<br>FastAPI · Flask · Spring Security</p></div><div><h4>Tools & infrastructure</h4><p>Git · Docker · AWS S3 · Google Cloud<br>PostgreSQL · JUnit · Postman</p></div></div></section>
-<section class="contact"><span class="eyebrow">LET'S CONNECT</span><h2>Have something in mind?</h2><a class="email" href="mailto:yazeedamer5@gmail.com">yazeedamer5@gmail.com</a><div class="social"><a href="https://github.com/yazen-amer" target="_blank" rel="noopener">GitHub</a><a href="https://linkedin.com/in/yazen-amer-800285406/" target="_blank" rel="noopener">LinkedIn</a><a href="resume.pdf" target="_blank">Resume</a></div></section>
-</main><footer><span>© <span id="year">2026</span> Yazen Amer</span><a href="#">Back to top</a></footer>
-<script src="theme.js"></script>
-</body></html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Yazen Amer â€” Software Engineer</title>
+    <meta
+      name="description"
+      content="Yazen Amer, Cornell computer science student. Building backend systems, ML infrastructure, and interfaces that make them useful."
+    />
+    <meta name="theme-color" content="#f8faf9" />
+    <link rel="canonical" href="https://yazen-amer.github.io/" />
+    <meta property="og:title" content="Yazen Amer â€” Software Engineer" />
+    <meta
+      property="og:description"
+      content="Computer science at Cornell. Currently building a distributed ML workload scheduler."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://yazen-amer.github.io/" />
+    <script>
+      try {
+        document.documentElement.dataset.theme =
+          localStorage.getItem("theme") ||
+          (matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light");
+      } catch {
+        document.documentElement.dataset.theme = matchMedia(
+          "(prefers-color-scheme: dark)",
+        ).matches
+          ? "dark"
+          : "light";
+      }
+    </script>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header wrap">
+      <a class="wordmark" href="#top">Yazen Amer</a>
+      <nav aria-label="Main navigation">
+        <a href="#work">Work</a><a href="#experience">Experience</a
+        ><a href="#about">About</a><a href="#contact">Contact</a>
+      </nav>
+      <button
+        class="theme-toggle"
+        type="button"
+        aria-label="Switch to dark mode"
+        title="Switch to dark mode"
+      >
+        <span class="moon" aria-hidden="true">â˜¾</span
+        ><span class="sun" aria-hidden="true">â˜€</span>
+      </button>
+    </header>
+    <main id="main" class="wrap">
+      <section class="hero" aria-labelledby="intro-title">
+        <div class="hero-copy">
+          <p class="eyebrow">Cornell University Â· Computer Science</p>
+          <h1 id="intro-title">Yazen Amer<span class="accent">.</span></h1>
+          <p class="hero-statement">Backend systems.<br />Useful interfaces.</p>
+          <p class="intro">
+            I like understanding how the whole thing worksâ€”from a database
+            transaction to the interface someone actually uses.
+          </p>
+          <div class="hero-links">
+            <a class="button" href="#work">See my work</a
+            ><a
+              class="quiet-link"
+              href="resume.pdf"
+              target="_blank"
+              rel="noopener"
+              >Read my resume</a
+            >
+          </div>
+        </div>
+        <aside class="now">
+          <p class="eyebrow">Currently building</p>
+          <a class="now-title" href="#scheduler"
+            >Distributed ML <br />workload scheduler</a
+          >
+          <p>
+            Working through placement, concurrency, and what happens when a
+            worker fails.
+          </p>
+          <div class="now-bottom">
+            <span>Python Â· PostgreSQL Â· PyTorch</span
+            ><a href="#scheduler">Inside the project</a>
+          </div>
+        </aside>
+      </section>
+      <section id="work" class="work section" aria-labelledby="work-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Selected projects</p>
+            <h2 id="work-title">Built to be understood.</h2>
+          </div>
+          <p>
+            The problem, the implementation,<br />and the decisions in between.
+          </p>
+        </div>
+        <article id="scheduler" class="featured-project">
+          <div class="project-heading">
+            <p class="eyebrow accent">
+              Currently building Â· ML infrastructure
+            </p>
+            <h3>Distributed ML<br />Workload Scheduler</h3>
+            <p class="project-lead">
+              Getting a job onto a worker is the easy part. Keeping state and
+              capacity consistent is the interesting part.
+            </p>
+            <p>
+              A durable API accepts ML jobs; a separate scheduler places them on
+              independent worker processes. The workers run real CPU inference
+              and lightweight training in PyTorch.
+            </p>
+            <p class="stack">
+              Python / FastAPI / PostgreSQL / PyTorch / Docker
+            </p>
+            <a class="text-link" href="#scheduler-notes"
+              >Read the engineering notes</a
+            >
+          </div>
+          <div
+            class="scheduler-visual"
+            role="img"
+            aria-label="Scheduler architecture: API and scheduler coordinate through PostgreSQL; two independent workers execute PyTorch jobs in child processes."
+          >
+            <div class="diagram-header">
+              <span>Execution architecture</span><span>CPU workloads</span>
+            </div>
+            <div class="diagram-control">
+              <div>
+                <strong>Job API</strong><span>submit Â· inspect Â· cancel</span>
+              </div>
+              <div>
+                <strong>Scheduler</strong
+                ><span>select Â· reserve Â· assign</span>
+              </div>
+            </div>
+            <div class="diagram-connector"></div>
+            <div class="database">
+              <strong>PostgreSQL</strong
+              ><span>jobs + resource reservations</span>
+            </div>
+            <div class="diagram-branches">
+              <div class="worker-node">
+                <strong>Worker process A</strong
+                ><span>PyTorch child processes</span>
+                <div class="slots">
+                  <span>inference</span><span>training</span>
+                </div>
+              </div>
+              <div class="worker-node">
+                <strong>Worker process B</strong
+                ><span>PyTorch child processes</span>
+                <div class="slots">
+                  <span>training</span><span>inference</span>
+                </div>
+              </div>
+            </div>
+            <div class="diagram-footer">
+              Independent execution. Shared, transactional state.
+            </div>
+          </div>
+          <div id="scheduler-notes" class="engineering-notes">
+            <div>
+              <h4>A transaction boundary</h4>
+              <p>
+                Assignment and CPU/memory reservation commit together. Reserving
+                capacity in a separate step would leave room for overbooking or
+                leaked resources.
+              </p>
+            </div>
+            <div>
+              <h4>Three placement policies</h4>
+              <p>
+                FIFO, round-robin, and resource-aware placement share resource
+                checks and queue ordering so their behavior can be compared
+                fairly.
+              </p>
+            </div>
+            <div>
+              <h4>An honest reliability boundary</h4>
+              <p>
+                Repeated completion reports do not release capacity twice.
+                Worker-crash recovery and lease-based retries are the next part
+                of the project.
+              </p>
+            </div>
+          </div>
+          <p class="project-note">
+            Active project Â· Source currently private Â· No production or
+            benchmark-speedup claims
+          </p>
+        </article>
+        <article class="product-project" id="recruitdrop">
+          <div class="product-image">
+            <img
+              src="assets/recruitdrop.jpg"
+              alt="RecruitDrop event feed with Cornell events, source information, and filtering controls"
+              width="1440"
+              height="1000"
+              loading="lazy"
+              decoding="async"
+            />
+            <p class="image-caption">RecruitDrop Â· Product screenshot</p>
+          </div>
+          <div class="product-copy">
+            <p class="eyebrow">Full-stack product</p>
+            <h3>RecruitDrop</h3>
+            <p class="project-lead">
+              A campus recruiting feed that remembers where its information came
+              from.
+            </p>
+            <p>
+              Events and opportunities are scattered across public calendars and
+              listings. RecruitDrop brings them into one searchable feed, with
+              saved events and calendar subscriptions.
+            </p>
+            <details>
+              <summary>Why structured parsing comes first</summary>
+              <p>
+                The ingestion pipeline uses source-specific parsers first and
+                Gemini as a fallback. Extracted events are validated,
+                normalized, and deduplicated, with source provenance retained so
+                a useful summary still leads back to its evidence.
+              </p>
+              <p>
+                Saved events live on the device. Calendar subscriptions use
+                stable event IDs rather than generating new duplicates on every
+                refresh.
+              </p>
+            </details>
+            <p class="stack">Next.js / TypeScript / PostgreSQL / Prisma</p>
+            <div class="project-links">
+              <a
+                href="https://recruit-drop.vercel.app"
+                target="_blank"
+                rel="noopener"
+                >Open RecruitDrop</a
+              ><a
+                href="https://github.com/yazen-amer/RecruitDrop"
+                target="_blank"
+                rel="noopener"
+                >View source</a
+              >
+            </div>
+          </div>
+        </article>
+        <div class="project-pair">
+          <article class="compact-project">
+            <div class="compact-image">
+              <img
+                src="assets/gymrag.jpg"
+                alt="GymRAG answer with research excerpts and citations"
+                width="1440"
+                height="1000"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <p class="eyebrow">Retrieval &amp; applied ML</p>
+            <h3>GymRAG</h3>
+            <p>
+              Research questions answered with the passages behind the answer. A
+              PDF retrieval pipeline exposes the evidence behind each answer.
+            </p>
+            <details>
+              <summary>What I evaluate</summary>
+              <p>
+                A small question set checks whether retrieval finds supporting
+                excerpts. That measures retrieval behavior; it does not
+                establish answer accuracy. The interface exposes sources and
+                separates provider failures from normal answers.
+              </p>
+            </details>
+            <p class="stack">Python / FastAPI / ChromaDB / Cohere</p>
+            <div class="project-links">
+              <a
+                href="https://gymrag.onrender.com/"
+                target="_blank"
+                rel="noopener"
+                >Try GymRAG</a
+              ><a
+                href="https://github.com/yazen-amer/Gym-Rag"
+                target="_blank"
+                rel="noopener"
+                >View source</a
+              >
+            </div>
+            <p class="project-note">
+              The free-hosted demo may take a moment to wake up.
+            </p>
+          </article>
+          <article class="compact-project">
+            <div class="compact-image">
+              <img
+                src="assets/marketplace.jpg"
+                alt="Cornell Marketplace local demo showing fictional campus listings and search"
+                width="1440"
+                height="1000"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <p class="eyebrow">Backend &amp; product engineering</p>
+            <h3>Cornell Marketplace</h3>
+            <p>
+              A campus marketplace built around ownership: verified Cornell
+              email, seller-controlled listings, title search, and photo uploads
+              backed by S3.
+            </p>
+            <details>
+              <summary>Where authorization belongs</summary>
+              <p>
+                Editing a listing must be checked by the server against its
+                seller, not merely hidden in the interface. Email verification,
+                ownership checks, and upload handling sit behind a Spring Boot
+                API with a React client.
+              </p>
+            </details>
+            <p class="stack">Java / Spring Boot / React / AWS S3</p>
+            <div class="project-links">
+              <a
+                href="https://cornell-marketplace-six.vercel.app/"
+                target="_blank"
+                rel="noopener"
+                >Open demo</a
+              ><a
+                href="https://github.com/yazen-amer/cornell-marketplace"
+                target="_blank"
+                rel="noopener"
+                >View source</a
+              >
+            </div>
+            <p class="project-note">
+              Screenshot shows a local demo with fictional listings.
+            </p>
+          </article>
+        </div>
+      </section>
+      <section
+        id="experience"
+        class="section experience"
+        aria-labelledby="experience-title"
+      >
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Experience</p>
+            <h2 id="experience-title">Building with a team.</h2>
+          </div>
+        </div>
+        <div class="experience-row">
+          <div>
+            <h3>
+              <a href="https://kerra.app" target="_blank" rel="noopener"
+                >Kerra</a
+              >
+            </h3>
+            <p>Software Engineering Intern</p>
+            <p class="muted">September 2026â€“present Â· Remote</p>
+          </div>
+          <div>
+            <p class="project-lead">
+              Calendar infrastructure for AI-powered student tools.
+            </p>
+            <p>
+              Building full-stack features that connect conversational AI with
+              backend services and calendar workflows.
+            </p>
+            <p>
+              My work includes authorization, transactional calendar updates,
+              recurring-event handling, and regression and integration tests
+              with Node.js and PostgreSQL.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section id="about" class="section about" aria-labelledby="about-title">
+        <div>
+          <p class="eyebrow">A little about me</p>
+          <h2 id="about-title">Curious across<br />the layers.</h2>
+          <p>
+            I'm studying computer science at Cornell, graduating in May 2028. I
+            enjoy the parts of software where a local decision has consequences
+            for the rest of the system.
+          </p>
+          <p>
+            That curiosity also shows up in coursework: I built a single-cycle
+            TinyRV1 processor in Verilog and verified its arithmetic, memory,
+            and control-flow instructions with assembly tests.
+          </p>
+        </div>
+        <dl class="toolbox">
+          <div>
+            <dt>Languages I work with</dt>
+            <dd>
+              Python, Java, TypeScript, JavaScript, SQL, C/C++, Assembly,
+              Verilog
+            </dd>
+          </div>
+          <div>
+            <dt>Application &amp; data layers</dt>
+            <dd>FastAPI, Spring Boot, Node.js, React, PostgreSQL</dd>
+          </div>
+          <div>
+            <dt>Infrastructure &amp; verification</dt>
+            <dd>
+              Docker, Git, AWS S3, integration tests, automated testbenches
+            </dd>
+          </div>
+        </dl>
+      </section>
+      <section id="contact" class="contact" aria-labelledby="contact-title">
+        <p class="eyebrow">Get in touch</p>
+        <h2 id="contact-title">Let's talk about<br />what you're building.</h2>
+        <a class="email" href="mailto:yma23@cornell.edu">yma23@cornell.edu</a>
+        <div class="social">
+          <a href="https://github.com/yazen-amer" target="_blank" rel="noopener"
+            >GitHub</a
+          ><a
+            href="https://linkedin.com/in/yazen-amer-800285406/"
+            target="_blank"
+            rel="noopener"
+            >LinkedIn</a
+          ><a href="resume.pdf" target="_blank" rel="noopener">Resume</a>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <span>Â© <span id="year">2026</span> Yazen Amer</span
+      ><a href="#top">Back to top</a><span>Cornell CS Â· May 2028</span>
+    </footer>
+    <script src="theme.js"></script>
+  </body>
+</html>
