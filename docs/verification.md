@@ -31,3 +31,7 @@ GymRAG’s Render demo exceeded the 35-second read timeout. Its availability is 
 ## Limitations
 
 No Lighthouse score, conversion gain, hiring outcome, or claim that visitors will stop perceiving AI involvement is asserted. The research report explains the design judgement and a short task-based way to get fresh feedback. Public scheduler notes summarise already recorded local Phase 4 checks; the scheduler suite was not rerun for this static-site change.
+
+## Deployment review
+
+GitHub Pages built the first redesign commit successfully. A returning-browser check then caught new HTML paired with cached old CSS and JavaScript. Both pages now version their stylesheet and script URLs (`20261214-1`) so existing browser caches cannot mix the two designs. Bump that version on future asset changes.
