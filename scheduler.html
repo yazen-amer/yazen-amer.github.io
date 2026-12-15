@@ -6,7 +6,7 @@
     <title>ML task scheduler — Yazen Amer</title>
     <meta
       name="description"
-      content="Architecture and Phase 4 recovery checks for my distributed ML task scheduler."
+      content="A few notes on my ML task scheduler: how it works, what happens when a worker crashes, and what still needs work."
     />
     <meta name="theme-color" content="#f6f4ef" />
     <link rel="canonical" href="https://yazen-amer.github.io/scheduler.html" />
@@ -46,42 +46,41 @@
           </p>
           <h1 id="title">ML task scheduler</h1>
           <p class="intro-lead">
-            Running a job is one part of the problem. Keeping track of who owns
-            it after a worker disappears is another.
+            This started with getting ML jobs onto workers. Now there’s a lot
+            more code for dealing with workers that crash or stop responding.
           </p>
           <p>
-            This is an ongoing project in Python, FastAPI, PostgreSQL, and
-            PyTorch. The source repository is currently private. These notes
-            describe the implementation through Phase 4 and the checks run
-            against it.
+            I’m building this with Python, FastAPI, PostgreSQL, and PyTorch. The
+            repo is private for now. Here’s where it stands after Phase 4.
           </p>
         </section>
-        <h2>How the pieces fit together</h2>
+        <h2>How it works</h2>
         <p>
-          The API accepts jobs and exposes their state. A separate scheduler
-          selects eligible jobs and assigns them to workers. Each worker runs
-          CPU inference or lightweight training in a dedicated child process.
+          You submit a job through the API. The scheduler finds a worker with
+          room for it, and that worker starts a separate process to run
+          inference or a small training job.
         </p>
         <p>
-          PostgreSQL holds the shared state. Assignment and CPU/memory
-          reservation happen in one transaction. FIFO, round-robin, and
-          resource-aware policies use the same resource checks.
+          PostgreSQL keeps track of the jobs and available capacity. Assigning a
+          job and reserving its CPU and memory happen in the same transaction.
+          There are three placement policies: FIFO, round-robin, and
+          resource-aware. They all use the same capacity checks.
         </p>
-        <h2>What happens when a worker disappears?</h2>
+        <h2>What if a worker goes quiet?</h2>
         <p>
-          Workers send heartbeats. Every assignment creates an attempt with its
-          own token and lease. If a worker or attempt expires, recovery retires
-          the worker incarnation, releases its reservations, and either
-          schedules a bounded retry or fails the job after its attempt budget is
-          spent.
+          Workers send heartbeats to say they’re still around. Each job attempt
+          also has a token and a lease: a deadline for keeping its claim on the
+          job. If the worker or an attempt times out, the scheduler retires that
+          worker identity and frees its reservations. The job can be retried, up
+          to its attempt limit.
         </p>
         <p>
-          A resumed worker may still finish its old computation. The server
-          checks the attempt token and deadlines before accepting the result. An
-          expired attempt cannot overwrite a newer one.
+          The awkward part is that a quiet worker might still be running. If it
+          comes back with an old result, the server checks the token and lease
+          before accepting it. An expired attempt can’t overwrite the newer one.
         </p>
         <div class="test-record">
-          <h3>Observed pause / resume check</h3>
+          <h3>A pause-and-resume check</h3>
           <ol>
             <li>A training job started on one worker.</li>
             <li>
@@ -97,56 +96,60 @@
             </li>
           </ol>
           <p>
-            The same recovery path was checked after forcibly killing a worker.
-            Both jobs finished on their second attempt.
+            This was also checked by killing a worker instead of pausing it. In
+            both cases, the job finished on its second attempt.
           </p>
         </div>
-        <h2>Checks run for Phase 4</h2>
+        <h2>What’s been checked</h2>
         <ul>
           <li>
-            66 tests passed in Docker with PostgreSQL and CPU PyTorch, including
-            concurrent submissions, recovery races, retry budgets, and
-            cancellation.
+            66 tests passed in Docker with PostgreSQL and CPU PyTorch. They
+            cover things like simultaneous submissions, recovery races, retry
+            limits, and cancellation.
           </li>
           <li>
-            Eight actual ML jobs ran across two workers, with overlapping
-            execution and no remaining resource reservations after completion.
+            Eight ML jobs ran across two workers, including jobs running at the
+            same time. All their capacity reservations were released afterward.
           </li>
           <li>
-            Live pause/resume and kill checks recovered jobs. Late completion
-            reports and retired-worker heartbeats were rejected.
+            Jobs recovered when a worker was paused or killed. The server
+            rejected late results and heartbeats from retired workers.
           </li>
           <li>
-            Running cancellation was checked through child-process termination
-            and acknowledgement.
+            Cancellation was checked while a job was running, including stopping
+            its process and confirming that it had stopped.
           </li>
         </ul>
         <p class="footnote">
-          These are functional checks from local Docker runs, not production
-          benchmarks. The full suite emitted one dependency deprecation warning.
-          Raw logs and test evidence are retained in the private repository.
+          These checks ran locally in Docker. They show the recovery paths
+          working, but don’t say how this would perform in production. There was
+          one dependency deprecation warning in the test run. The logs are in
+          the private repo.
         </p>
-        <h2>The boundaries still matter</h2>
+        <h2>What still needs work</h2>
         <p>
-          This does not guarantee exactly-once computation. A paused or
-          partitioned worker can overlap with a replacement; the attempt checks
-          protect result publication, not arbitrary external side effects.
-        </p>
-        <p>
-          A run with deliberately short ten-second leases, alongside the full
-          test suite, hit control-request timeouts. Serial checks with the
-          normal thirty-second leases passed. That’s a reminder that a timeout
-          is a suspicion of failure, not proof that a process has died.
+          A job can still run twice. A worker that’s paused or cut off from the
+          network may keep computing while its replacement starts. The token
+          checks stop it from publishing an old result, but wouldn’t undo
+          something like an external API call.
         </p>
         <p>
-          Each attempt starts its own child process, which makes individual
-          cancellation straightforward but adds Python and PyTorch startup cost.
-          Measuring that cost and comparing policy performance are still ahead.
+          One run used ten-second leases while the full test suite was also
+          running, and control requests started timing out. Running the checks
+          separately with the usual thirty-second leases passed. A timeout
+          doesn’t necessarily mean the worker is dead, and picking a sensible
+          deadline needs more work.
+        </p>
+        <p>
+          Each attempt gets its own process. That makes it easier to stop one
+          job, but it also means paying the Python and PyTorch startup cost each
+          time. I still need to measure that overhead and compare the placement
+          policies.
         </p>
         <section class="text-section contact">
-          <h2>Questions?</h2>
+          <h2>Get in touch</h2>
           <p>
-            You can reach me at
+            You can email me at
             <a href="mailto:yma23@cornell.edu">yma23@cornell.edu</a>.
           </p>
         </section>

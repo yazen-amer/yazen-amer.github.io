@@ -6,7 +6,7 @@
     <title>Yazen Amer — Cornell CS</title>
     <meta
       name="description"
-      content="I'm Yazen, a computer science student at Cornell. My work includes ML job scheduling, campus recruiting tools, and backend systems."
+      content="I'm Yazen, a CS student at Cornell. Here's what I've been working on, including an ML task scheduler and a few web apps."
     />
     <meta name="theme-color" content="#f6f4ef" />
     <link rel="canonical" href="https://yazen-amer.github.io/" />
@@ -53,15 +53,15 @@
           <p class="dateline">
             Ithaca, NY <span aria-hidden="true">/</span> Cornell CS
           </p>
-          <h1 id="intro-title">Hi, I’m Yazen.</h1>
+          <h1 id="intro-title">Hey, I’m Yazen.</h1>
           <p class="intro-lead">
-            I study computer science at Cornell and build software for the
-            things I want to understand better.
+            I’m a CS student at Cornell. Lately I’ve been working on backend
+            systems and an ML task scheduler.
           </p>
           <p>
-            Recently, that’s meant figuring out how to run ML jobs across
-            workers without losing track of jobs when a process dies. I also
-            work on full-stack features at <a href="#experience">Kerra</a>.
+            A lot of the scheduler work comes down to this: what happens to a
+            job when the worker running it crashes? I’m also a software
+            engineering intern at <a href="#experience">Kerra</a>.
           </p>
           <p class="current">
             <span class="current-label">Currently building</span>
@@ -71,7 +71,7 @@
         <section id="work" aria-labelledby="work-title">
           <div class="section-heading">
             <h2 id="work-title">Projects</h2>
-            <span>A few things I’ve worked on</span>
+            <span>What I’ve been working on</span>
           </div>
           <article id="scheduler" class="scheduler project">
             <div class="project-title">
@@ -79,29 +79,26 @@
               <span class="project-meta">In progress</span>
             </div>
             <p>
-              A distributed scheduler for CPU inference and training jobs.
-              FastAPI accepts jobs, PostgreSQL stores their state, and separate
-              workers run PyTorch processes.
+              This takes ML training and inference jobs and sends them to
+              workers to run. It uses FastAPI, PostgreSQL, and PyTorch.
             </p>
             <div class="scheduler-detail">
               <div>
                 <p>
-                  The part I’m working through: a worker can disappear and come
-                  back with an old result. Each attempt gets a lease, so the
-                  scheduler can retry the job and reject a late report from the
-                  old worker.
+                  One tricky case is when a worker goes quiet, gets replaced,
+                  then comes back with a result. Each attempt has a lease so the
+                  old worker can’t overwrite the new one’s result.
                 </p>
                 <p class="stack">Python, PostgreSQL, PyTorch, Docker</p>
                 <a href="scheduler.html"
-                  >Project notes &amp; recovery checks
-                  <span aria-hidden="true">→</span></a
+                  >More about the scheduler <span aria-hidden="true">→</span></a
                 >
               </div>
               <aside
                 class="recovery-note"
                 aria-label="Observed worker recovery test"
               >
-                <p class="note-heading">From a recovery test</p>
+                <p class="note-heading">One of the checks</p>
                 <ol>
                   <li>Worker paused mid-job</li>
                   <li>Lease expired; job reassigned</li>
@@ -118,10 +115,9 @@
               <span class="project-meta">Full-stack</span>
             </div>
             <p>
-              Recruiting events for Cornell students, collected from scattered
-              calendars and listings into a searchable feed. Events retain their
-              original sources; saved events and calendar subscriptions help
-              keep track of them.
+              RecruitDrop puts Cornell recruiting events in one place. You can
+              search the feed, save events, and subscribe to a calendar. Each
+              event still links to wherever it came from.
             </p>
             <figure>
               <a
@@ -140,9 +136,9 @@
               </figcaption>
             </figure>
             <p class="implementation">
-              The ingestion pipeline tries source-specific parsers before using
-              Gemini as a fallback, then validates and deduplicates the
-              extracted events.
+              It tries to parse each source directly first, then falls back to
+              Gemini if needed. The results get checked for missing fields and
+              duplicates before they go into the feed.
             </p>
             <div class="project-bottom">
               <p class="stack">Next.js, TypeScript, PostgreSQL, Prisma</p>
@@ -158,11 +154,12 @@
               <span class="project-meta">Retrieval &amp; ML</span>
             </div>
             <p>
-              A question-answering tool for research PDFs. Answers sit alongside
-              the retrieved passages so you can inspect the evidence.
+              A tool for asking questions about research PDFs. It shows the
+              passages used for an answer, so you can check what the answer is
+              based on.
             </p>
             <details>
-              <summary>See the interface and evaluation notes</summary>
+              <summary>Screenshots and a bit about testing</summary>
               <figure>
                 <a class="screenshot-link" href="assets/gymrag.jpg"
                   ><img
@@ -179,9 +176,9 @@
                 </figcaption>
               </figure>
               <p>
-                A small question set checks whether retrieval finds supporting
-                excerpts. It evaluates retrieval, rather than proving the
-                generated answers are accurate.
+                There’s a small set of test questions to check whether it finds
+                useful passages. That doesn’t tell me whether every generated
+                answer is right, though.
               </p>
             </details>
             <div class="project-bottom">
@@ -192,8 +189,8 @@
               </div>
             </div>
             <p class="footnote">
-              The free-hosted demo may be slow or unavailable. Screenshots are
-              available above.
+              The demo runs on a free host, so it can be slow or down. You can
+              still see screenshots above.
             </p>
           </article>
           <article class="project small-project" id="marketplace">
@@ -202,12 +199,13 @@
               <span class="project-meta">Backend &amp; web</span>
             </div>
             <p>
-              A campus marketplace with Cornell email verification, seller-owned
-              listings, search, and S3 photo uploads. The Spring Boot API checks
-              listing ownership before allowing edits.
+              A marketplace for Cornell students, with email verification,
+              listing search, and photo uploads to S3. The backend is Spring
+              Boot, and it checks that a listing belongs to you before letting
+              you edit it.
             </p>
             <details>
-              <summary>See the interface</summary>
+              <summary>See a screenshot</summary>
               <figure>
                 <a class="screenshot-link" href="assets/marketplace.jpg"
                   ><img
@@ -249,10 +247,11 @@
           </div>
           <p class="role">Software Engineering Intern · Remote</p>
           <p>
-            I work on features connecting conversational AI with calendar
-            services. That includes authorization, transactional calendar
-            updates, recurring events, and regression and integration tests
-            using Node.js and PostgreSQL.
+            I work on the calendar side of Kerra’s AI tools. That includes
+            checking who can change an event, handling recurring events, and
+            making sure calendar updates don’t leave the database halfway
+            through a change. I use Node.js and PostgreSQL and write tests for
+            these flows.
           </p>
         </section>
         <section class="text-section" id="about" aria-labelledby="about-title">
@@ -260,14 +259,13 @@
             <h2 id="about-title">A bit more about me</h2>
           </div>
           <p>
-            I’m studying computer science at Cornell, graduating in May 2028.
-            Most of my recent work is in Python, Java, TypeScript, and SQL.
+            I graduate in May 2028. Most of what I’ve been writing recently is
+            Python, Java, TypeScript, and SQL.
           </p>
           <p>
-            I also like getting below the application layer. For a computer
-            architecture course, I built a single-cycle TinyRV1 processor in
-            Verilog and tested its arithmetic, memory, and control-flow
-            instructions with assembly programs.
+            For a computer architecture class, I also built a single-cycle
+            TinyRV1 processor in Verilog. I wrote assembly programs to check the
+            arithmetic, memory, and control-flow instructions.
           </p>
         </section>
         <section
@@ -277,14 +275,14 @@
         >
           <div class="section-heading"><h2 id="contact-title">Contact</h2></div>
           <p>
-            The easiest way to reach me is
+            You can email me at
             <a href="mailto:yma23@cornell.edu">yma23@cornell.edu</a>.
           </p>
           <p>
-            You can also find me on
+            I’m also on
             <a href="https://github.com/yazen-amer">GitHub</a> or
             <a href="https://linkedin.com/in/yazen-amer-800285406/">LinkedIn</a
-            >, or read my <a href="resume.pdf">resume</a>.
+            >. My <a href="resume.pdf">resume is here</a> too.
           </p>
         </section>
         <footer>
