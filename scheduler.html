@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ML task scheduler — Yazen Amer</title>
+    <meta
+      name="description"
+      content="Architecture and Phase 4 recovery checks for my distributed ML task scheduler."
+    />
+    <meta name="theme-color" content="#f6f4ef" />
+    <link rel="canonical" href="https://yazen-amer.github.io/scheduler.html" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <script>
+      try {
+        const saved = localStorage.getItem("theme");
+        if (saved === "dark" || saved === "light")
+          document.documentElement.dataset.theme = saved;
+      } catch {}
+    </script>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="page notes-page">
+      <header class="rail">
+        <a class="wordmark" href="./">Yazen Amer</a>
+        <p class="rail-description">
+          Computer science<br />Cornell University ’28
+        </p>
+        <nav aria-label="Main navigation">
+          <a href="./#work">Projects</a><a href="./#experience">Experience</a
+          ><a href="./#about">About</a><a href="./#contact">Contact</a>
+        </nav>
+        <div class="rail-links">
+          <a href="resume.pdf">Resume ↗</a
+          ><a href="https://github.com/yazen-amer">GitHub ↗</a>
+        </div>
+        <button class="theme-toggle" type="button" hidden>Dark view</button>
+      </header>
+      <main id="main">
+        <a class="back-link" href="./#scheduler">← Back to projects</a>
+        <section class="intro" aria-labelledby="title">
+          <p class="dateline">
+            Project notes <span aria-hidden="true">/</span> December 2026
+          </p>
+          <h1 id="title">ML task scheduler</h1>
+          <p class="intro-lead">
+            Running a job is one part of the problem. Keeping track of who owns
+            it after a worker disappears is another.
+          </p>
+          <p>
+            This is an ongoing project in Python, FastAPI, PostgreSQL, and
+            PyTorch. The source repository is currently private. These notes
+            describe the implementation through Phase 4 and the checks run
+            against it.
+          </p>
+        </section>
+        <h2>How the pieces fit together</h2>
+        <p>
+          The API accepts jobs and exposes their state. A separate scheduler
+          selects eligible jobs and assigns them to workers. Each worker runs
+          CPU inference or lightweight training in a dedicated child process.
+        </p>
+        <p>
+          PostgreSQL holds the shared state. Assignment and CPU/memory
+          reservation happen in one transaction. FIFO, round-robin, and
+          resource-aware policies use the same resource checks.
+        </p>
+        <h2>What happens when a worker disappears?</h2>
+        <p>
+          Workers send heartbeats. Every assignment creates an attempt with its
+          own token and lease. If a worker or attempt expires, recovery retires
+          the worker incarnation, releases its reservations, and either
+          schedules a bounded retry or fails the job after its attempt budget is
+          spent.
+        </p>
+        <p>
+          A resumed worker may still finish its old computation. The server
+          checks the attempt token and deadlines before accepting the result. An
+          expired attempt cannot overwrite a newer one.
+        </p>
+        <div class="test-record">
+          <h3>Observed pause / resume check</h3>
+          <ol>
+            <li>A training job started on one worker.</li>
+            <li>
+              The worker was paused with Docker while the job was running.
+            </li>
+            <li>
+              Its lease expired. The scheduler assigned attempt two to a
+              different worker.
+            </li>
+            <li>
+              The replacement succeeded. After the original worker resumed, its
+              stale completion report received HTTP 409.
+            </li>
+          </ol>
+          <p>
+            The same recovery path was checked after forcibly killing a worker.
+            Both jobs finished on their second attempt.
+          </p>
+        </div>
+        <h2>Checks run for Phase 4</h2>
+        <ul>
+          <li>
+            66 tests passed in Docker with PostgreSQL and CPU PyTorch, including
+            concurrent submissions, recovery races, retry budgets, and
+            cancellation.
+          </li>
+          <li>
+            Eight actual ML jobs ran across two workers, with overlapping
+            execution and no remaining resource reservations after completion.
+          </li>
+          <li>
+            Live pause/resume and kill checks recovered jobs. Late completion
+            reports and retired-worker heartbeats were rejected.
+          </li>
+          <li>
+            Running cancellation was checked through child-process termination
+            and acknowledgement.
+          </li>
+        </ul>
+        <p class="footnote">
+          These are functional checks from local Docker runs, not production
+          benchmarks. The full suite emitted one dependency deprecation warning.
+          Raw logs and test evidence are retained in the private repository.
+        </p>
+        <h2>The boundaries still matter</h2>
+        <p>
+          This does not guarantee exactly-once computation. A paused or
+          partitioned worker can overlap with a replacement; the attempt checks
+          protect result publication, not arbitrary external side effects.
+        </p>
+        <p>
+          A run with deliberately short ten-second leases, alongside the full
+          test suite, hit control-request timeouts. Serial checks with the
+          normal thirty-second leases passed. That’s a reminder that a timeout
+          is a suspicion of failure, not proof that a process has died.
+        </p>
+        <p>
+          Each attempt starts its own child process, which makes individual
+          cancellation straightforward but adds Python and PyTorch startup cost.
+          Measuring that cost and comparing policy performance are still ahead.
+        </p>
+        <section class="text-section contact">
+          <h2>Questions?</h2>
+          <p>
+            You can reach me at
+            <a href="mailto:yma23@cornell.edu">yma23@cornell.edu</a>.
+          </p>
+        </section>
+        <footer>
+          <span>Yazen Amer</span><a href="./">Back to portfolio</a>
+        </footer>
+      </main>
+    </div>
+    <script src="theme.js"></script>
+  </body>
+</html>
