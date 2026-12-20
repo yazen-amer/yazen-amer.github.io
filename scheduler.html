@@ -51,7 +51,7 @@
           </p>
           <p>
             I’m building this with Python, FastAPI, PostgreSQL, and PyTorch. The
-            repo is private for now. Here’s where it stands after Phase 4.
+            <a href="https://github.com/yazen-amer/MLTaskScheduler">repo is public</a> now. These notes cover Phase 4, with an update on the later work below.
           </p>
         </section>
         <h2>How it works</h2>
@@ -124,7 +124,22 @@
           These checks ran locally in Docker. They show the recovery paths
           working, but don’t say how this would perform in production. There was
           one dependency deprecation warning in the test run. The logs are in
-          the private repo.
+          the <a href="https://github.com/yazen-amer/MLTaskScheduler/tree/main/docs/verification">repo</a>.
+        </p>
+        <h2>Update after Phases 5 and 6</h2>
+        <p>
+          I found that recovery was querying the database separately for each
+          worker. Grouping those reads brought the SQL calls down from 130 to
+          3 with 128 idle worker records. I also compared the placement policies
+          in small local trials.
+        </p>
+        <p>
+          The latest Linux CI run passed 77 tests. The project now has
+          Prometheus metrics, optional API authentication, and readiness
+          checks for the database and migrations.
+          <a href="https://github.com/yazen-amer/MLTaskScheduler/blob/main/benchmarks/results/phase-5-summary.md">Benchmark results</a>
+          and <a href="https://github.com/yazen-amer/MLTaskScheduler/blob/main/docs/verification/phase-6.md">verification notes</a>
+          are in the repo.
         </p>
         <h2>What still needs work</h2>
         <p>
@@ -143,8 +158,8 @@
         <p>
           Each attempt gets its own process. That makes it easier to stop one
           job, but it also means paying the Python and PyTorch startup cost each
-          time. I still need to measure that overhead and compare the placement
-          policies.
+          time. Phase 5 includes initial measurements of startup overhead and
+          placement, but they are from small trials on one machine.
         </p>
         <section class="text-section contact">
           <h2>Get in touch</h2>
