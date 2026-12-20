@@ -6,14 +6,14 @@
     <title>Yazen Amer — Cornell CS</title>
     <meta
       name="description"
-      content="I'm Yazen, a CS student at Cornell. Here's what I've been working on, including an ML task scheduler and a few web apps."
+      content="I'm Yazen, a CS student at Cornell. Here's what I've been working on, including an ML task scheduler, a C++ inference server, and a few web apps."
     />
     <meta name="theme-color" content="#f6f4ef" />
     <link rel="canonical" href="https://yazen-amer.github.io/" />
     <meta property="og:title" content="Yazen Amer — Cornell CS" />
     <meta
       property="og:description"
-      content="Computer science at Cornell. Projects, work, and notes on building an ML task scheduler."
+      content="Computer science at Cornell. Projects, work, and notes on building ML systems."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://yazen-amer.github.io/" />
@@ -55,8 +55,8 @@
           </p>
           <h1 id="intro-title">Hey, I’m Yazen.</h1>
           <p class="intro-lead">
-            I’m a CS student at Cornell. Lately I’ve been working on backend
-            systems and an ML task scheduler.
+            I’m a CS student at Cornell. Lately I’ve been working on an ML task
+            scheduler and a C++ inference server.
           </p>
           <p>
             A lot of the scheduler work comes down to this: what happens to a
@@ -65,7 +65,8 @@
           </p>
           <p class="current">
             <span class="current-label">Currently building</span>
-            <a href="#scheduler">ML task scheduler</a>
+            <a href="#scheduler">ML task scheduler</a> ·
+            <a href="#inference">ML inference server</a>
           </p>
         </section>
         <section id="work" aria-labelledby="work-title">
@@ -105,7 +106,43 @@
                   <li>New attempt succeeded</li>
                   <li>Old result rejected</li>
                 </ol>
-                <p>Phase 4 · December 2026<br />Source currently private</p>
+                <p>Phase 4 · December 2026<br /><a href="https://github.com/yazen-amer/MLTaskScheduler">Source code ↗</a></p>
+              </aside>
+            </div>
+          </article>
+          <article id="inference" class="project">
+            <div class="project-title">
+              <h3>ML inference server</h3>
+              <span class="project-meta">In progress</span>
+            </div>
+            <p>
+              A C++ HTTP server for running ResNet-18 on the CPU with ONNX
+              Runtime. A bounded queue feeds inference worker threads, and a
+              full queue returns HTTP 503 instead of accepting more work.
+            </p>
+            <div class="scheduler-detail">
+              <div>
+                <p>
+                  I also tried batching requests together. It didn’t show a
+                  clear throughput gain on this CPU setup, so batching is
+                  implemented but turned off by default.
+                </p>
+                <p class="stack">C++, ONNX Runtime, Docker, CMake</p>
+                <div class="project-links">
+                  <a href="https://github.com/yazen-amer/MLInferenceServer">Code ↗</a>
+                  <a href="https://github.com/yazen-amer/MLInferenceServer/blob/main/benchmarks/results/phase-2-summary.md">Benchmark results ↗</a>
+                </div>
+              </div>
+              <aside class="recovery-note" aria-label="Local concurrency benchmark">
+                <p class="note-heading">One vs. two inference workers</p>
+                <p>
+                  17.94 → 33.01 requests/s (84% higher)<br />
+                  235 → 133 ms p95 latency (43% lower)
+                </p>
+                <p>
+                  Medians across three trials, four concurrent clients.
+                  Client and server shared two vCPUs in local Docker.
+                </p>
               </aside>
             </div>
           </article>
@@ -260,7 +297,7 @@
           </div>
           <p>
             I graduate in May 2028. Most of what I’ve been writing recently is
-            Python, Java, TypeScript, and SQL.
+            Python, C++, Java, TypeScript, and SQL.
           </p>
           <p>
             For a computer architecture class, I also built a single-cycle
